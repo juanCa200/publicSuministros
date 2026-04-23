@@ -24,10 +24,10 @@
 
 /* --- Top Bar --- */
 .top-bar {
-    background-color: #b67842;
+    background-color: #fff;
     padding: 8px 0;
     font-size: 12px;
-    color: white;
+    color: black;
 }
 
 .top-bar-flex {
@@ -528,51 +528,62 @@
     }
 }
 
-/* --- Sección de Categorías --- */
+/* --- Sec/* --- Sección de Categorías - Resaltado Premium --- */
 .categories {
-    padding: 40px 0;
-    background-color: #fff;
+    padding: 60px 0;
+    background-color: #ffffff; /* Fondo blanco para contrastar con el azul de abajo */
 }
 
 .categories-grid {
     display: grid;
-    /* 4 columnas en desktop, se ajusta automáticamente */
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+    gap: 25px;
 }
 
 .category-card {
+    background-color: #ffffff;
+    /* Borde lateral grueso en azul para que la card no se pierda */
     border: 1px solid #eee;
+    border-left: 5px solid #101741; 
     border-radius: 12px;
-    padding: 15px;
+    padding: 20px;
     display: flex;
     align-items: center;
     gap: 15px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
 .category-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transform: translateX(10px); /* Efecto de desplazamiento lateral */
+    border-left-color: #b67842; /* El borde cambia a dorado */
+    box-shadow: 0 10px 25px rgba(16, 23, 65, 0.1);
 }
 
-/* Contenedor del icono gris */
+/* Contenedor del icono - Mantiene tus logos originales */
 .category-icon {
-    background-color: #f3f4f6;
-    width: 60px;
-    height: 60px;
-    border-radius: 8px;
+    background-color: #f8f9fa; /* Gris muy clarito de fondo */
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    transition: 0.3s;
 }
 
 .category-icon img {
-    width: 35px;
-    height: 35px;
+    width: 45px; /* Un poco más grande para que luzcan tus logos */
+    height: 45px;
     object-fit: contain;
+    /* Eliminado cualquier filtro para no afectar tus logos */
+}
+
+.category-card:hover .category-icon {
+    background-color: #f0f0f0;
+    transform: scale(1.05);
 }
 
 /* Información de texto */
@@ -584,36 +595,287 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
 }
 
 .category-header h3 {
-    font-size: 14px;
-    font-weight: 700;
-    color: #333;
+    font-size: 15px;
+    font-weight: 800;
+    color: #101741; /* Azul Medianoche */
     text-transform: uppercase;
+    margin: 0;
 }
 
 .count {
-    font-size: 12px;
-    color: #999;
-    font-weight: 400;
+    font-size: 11px;
+    color: #ffffff;
+    font-weight: 700;
+    background: #101741; /* Badge azul */
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.category-card:hover .count {
+    background: #b67842; /* El badge cambia a dorado en hover */
 }
 
 .show-all {
     font-size: 12px;
-    color: #ff6b6b; /* Color coral de tu ejemplo */
+    color: #b67842; /* Dorado para el texto "Ver todo" */
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
 .show-all:hover {
-    text-decoration: underline;
+    color: #101741;
 }
 
-/* Ajuste para móviles */
+/* Ajuste móvil */
 @media (max-width: 480px) {
-    .categories-grid {
-        grid-template-columns: 1fr; /* Una columna en teléfonos pequeños */
+    .category-card:hover {
+        transform: translateY(-5px); /* En móvil mejor hacia arriba */
+    }
+}
+
+
+/* Fondo oscuro detrás del anuncio */
+.modal-overlay {
+    display: flex;
+    /* Cambiar a 'none' con JS para ocultar */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    /* Por encima de todo, incluso del nav */
+    justify-content: center;
+    align-items: center;
+    display: none;
+    /* Empieza oculto por defecto */
+    /* ... el resto de tus estilos (position, background, etc) ... */
+}
+
+/* Caja del anuncio */
+.modal-content {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    position: relative;
+    max-width: 550px;
+    width: 90%;
+    text-align: center;
+}
+
+/* La imagen del anuncio (Sin estirarse) */
+.modal-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    display: block;
+}
+
+/* Botón X de cerrar */
+.close-modal {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: #c0272c;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+
+/* --- Sección Bestsellers --- */
+.bestsellers {
+    padding: 80px 0;
+    background-color: #101741;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 2.2rem;
+    color: #ffffff; /* Texto en Blanco para resaltar */
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+/* Filtros de pestañas */
+.filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 8px 25px;
+    border: 1px solid #b67842; /* Borde Dorado */
+    background: transparent;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #ffffff; /* Texto Blanco */
+}
+
+.tab-btn.active, .tab-btn:hover {
+    background: #b67842; 
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(182, 120, 66, 0.3);
+}
+
+/* Grid de Productos */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: #ffffff; /* Mantenemos blanco para que "brille" */
+    border: none; /* Quitamos borde gris, no lo necesita con este contraste */
+    border-radius: 20px;
+    padding: 25px;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    /* Sombra más intensa y oscura para dar profundidad */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); 
+}
+
+/* Badge de "Nuevo" */
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #101741; /* Azul para contrastar con la tarjeta blanca */
+    color: #fff;
+    font-size: 10px;
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.product-image {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.product-image img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover{
+    transform: scale(1.1);
+}
+
+.product-info {
+    text-align: center;
+}
+
+.product-cat {
+    font-size: 12px;
+    color: #b67842; /* Dorado elegante */
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.product-info h3 {
+    font-size: 17px;
+    color: #101741; /* Azul para el nombre del producto */
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Botón de WhatsApp - Invertido para mayor impacto */
+.btn-whatsapp-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #b67842; /* Fondo Dorado por defecto */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    border: 2px solid #b67842;
+    transition: all 0.3s ease;
+}
+
+.btn-whatsapp-card:hover {
+    background-color: #101741; /* Cambia a Azul al pasar el mouse */
+    border-color: #101741;
+    color: #ffffff;
+}
+
+.btn-whatsapp-card i {
+    font-size: 18px;
+}
+
+/* Este es el contenedor del slide de imagen completa */
+.slide.slide-full-img {
+    width: 100%;
+    height: 100%; /* O la altura fija que tenga tu slider, ej: 500px */
+    background-size: 100% 100%; /* Fuerza a la imagen a ocupar todo el ancho y alto */
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    padding: 0;
+    margin: 0;
+}
+
+/* Si prefieres que la imagen NO se estire pero cubra todo (Recomendado) */
+.slide.slide-full-img {
+    background-size: cover; 
+}
+
+/* El enlace que cubre la imagen */
+.full-slide-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .slide.slide-full-img {
+        /* Ajusta la altura en móvil para que la imagen no se vea minúscula */
+        height: 250px; 
+        background-size: contain; /* Muestra la imagen completa sin recortar */
+        background-color: #fff;   /* Fondo blanco por si sobran espacios */
+    }
+    
+    /* Si quieres que ocupe todo el ancho aunque se estire un poco en alto */
+    .slide.slide-full-img {
+        background-size: 100% 100%;
     }
 }
