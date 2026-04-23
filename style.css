@@ -1,0 +1,619 @@
+/* Variables de color */
+:root {
+    --bg-blue: #101741;
+    --bg-input: #1a1a1a;
+    --bg-topbar: #f5f5f5;
+    --text-white: #ffffff;
+    --text-gray: #555555;
+    --accent-red: #ff4d4d;
+    --btn-gray: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Top Bar --- */
+.top-bar {
+    background-color: #b67842;
+    padding: 8px 0;
+    font-size: 12px;
+    color: white;
+}
+
+.top-bar-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar-right {
+    display: flex;
+    gap: 20px;
+}
+
+.top-bar-right span i {
+    margin-right: 5px;
+    color: #333;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background-color: #101741;
+    color: var(--text-white);
+    padding: 15px 0;
+    position: relative;
+}
+
+.nav-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Logo */
+.logo {
+    font-weight: bold;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logo-box {
+    background: white;
+    color: black;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+/* Buscador */
+.search-container {
+    flex-grow: 1;
+    position: relative;
+    max-width: 600px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background-color: #ffffff;
+    color: white;
+    outline: none;
+}
+
+.search-container i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+/* Menú y Acciones */
+.nav-content {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.icon-group {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.cart-icon {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--accent-red);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+
+/* --- Botón de Ubicación en Navbar --- */
+.nav-extra-actions {
+    display: flex;
+    align-items: center;
+}
+
+.btn-location {
+    background-color: #e0e0e0; /* Gris claro de la captura original */
+    color: #000000;
+    padding: 10px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800; /* Extra negrita para que resalte */
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.btn-location i {
+    font-size: 14px;
+}
+
+.btn-location:hover {
+    background-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+/* Ajuste para que los iconos no se peguen al botón */
+.icon-group {
+    margin-right: 20px;
+}
+
+/* --- Responsive para el botón --- */
+@media (max-width: 768px) {
+    .nav-extra-actions {
+        width: 100%;
+        margin-top: 15px;
+        justify-content: center;
+    }
+    
+    .btn-location {
+        width: 90%; /* En móvil el botón es más ancho para fácil click */
+        justify-content: center;
+        padding: 12px;
+    }
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* --- RESPONSIVE --- */
+
+@media (max-width: 1024px) {
+    .nav-link {
+        display: none;
+    }
+
+    /* Oculta "PRODUCTOS" en tablets */
+}
+
+@media (max-width: 768px) {
+    .top-bar-right {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 1;
+    }
+
+    .logo {
+        order: 2;
+    }
+
+    .nav-content {
+        display: none;
+    }
+
+    /* Se controla por JS */
+
+    /* El buscador baja a una nueva línea */
+    .nav-flex {
+        flex-wrap: wrap;
+    }
+
+    .search-container {
+        order: 3;
+        width: 100%;
+        max-width: none;
+        margin-top: 10px;
+    }
+
+    /* Menú móvil desplegable */
+    .nav-content.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-dark);
+        padding: 20px;
+        border-top: 1px solid #222;
+        z-index: 999;
+        gap: 20px;
+    }
+
+    .nav-link {
+        display: block;
+    }
+
+    .auth-buttons {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* --- Carrusel --- */
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+}
+
+.carousel-container {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.slide-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* Texto del Slide */
+.slide-text {
+    flex: 1;
+    z-index: 2;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.slide-text span {
+    font-size: 24px;
+    color: #666;
+    font-weight: 300;
+}
+
+.slide-text h1 {
+    font-size: 3.5rem;
+    margin: 10px 0;
+    line-height: 1.1;
+    color: #101741;
+}
+
+.slide-text .text_vinilo {
+    font-size: 3.5rem;
+    margin: 10px 0;
+    line-height: 1.1;
+    color: #101741;
+}
+
+.slide-text p {
+    font-size: 16px;
+    color: #555;
+    max-width: 450px;
+    margin-bottom: 30px;
+}
+
+/* Botones del Slide */
+.btn-shop {
+    background-color: #b67842;
+    color: white;
+    padding: 15px 35px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.btn-outline {
+    border: 2px solid #004d7a;
+    color: #004d7a;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+/* Imagen del Slide */
+.slide-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.slide-image img {
+    max-width: 100%;
+    height: auto;
+    z-index: 2;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.2));
+}
+
+/* Controles (Flechas) */
+.prev,
+.next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 50%;
+    z-index: 10;
+    transition: 0.3s;
+}
+
+.prev:hover,
+.next:hover {
+    background: white;
+}
+
+.prev {
+    left: 20px;
+}
+
+.next {
+    right: 20px;
+}
+
+/* Puntitos */
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: #bbb;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: #333;
+    width: 30px;
+    border-radius: 10px;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive carrusel */
+@media (max-width: 768px) {
+    .carousel {
+        height: auto;
+        padding: 50px 0;
+    }
+
+    .slide-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .slide-text h1 {
+        font-size: 2rem;
+    }
+
+    .slide-text p {
+        margin: 20px auto;
+    }
+
+    .slide-image {
+        margin-top: 30px;
+    }
+}
+
+/* --- Estilos específicos para el Slide de Vinilos --- */
+
+.slide.style-vinilos {
+    background-size: cover;
+    /* Asegura que la imagen cubra todo el slide */
+    background-position: center right;
+    /* Centra la imagen, priorizando el lado derecho (los rollos) */
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* El truco del difuminado blanco a la izquierda */
+.slide.style-vinilos::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradiente: 100% blanco a la izquierda, transparente al 60% hacia la derecha */
+    background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 35%, rgba(255, 255, 255, 0) 65%);
+    z-index: 1;
+    /* Coloca el gradiente detrás del texto pero delante de la imagen */
+}
+
+/* Asegurar que el contenido del slide (texto) esté por encima del gradiente */
+.slide.style-vinilos .slide-content {
+    position: relative;
+    z-index: 2;
+    /* Texto por encima de todo */
+    justify-content: flex-start;
+    /* Alinea el texto a la izquierda */
+}
+
+/* Ajustes de texto específicos para que resalte sobre el blanco */
+.slide.style-vinilos .slide-text span {
+    color: #666;
+    font-weight: 400;
+}
+
+.slide.style-vinilos .slide-text h1 {
+    color: #101741;
+    /* Negro intenso para el título */
+    font-size: 3.8rem;
+    /* Un poco más grande para impacto */
+}
+
+.slide.style-vinilos .slide-text p {
+    color: #333;
+    font-size: 1.2rem;
+}
+
+/* --- Ajustes Responsive para el Carrusel (Importante) --- */
+
+@media (max-width: 768px) {
+
+    /* En móviles, la imagen de fondo se mantiene, pero el difuminado cubre más */
+    .slide.style-vinilos::before {
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+    }
+
+    .slide.style-vinilos .slide-content {
+        text-align: center;
+        justify-content: center;
+        padding-top: 80px;
+        /* Espacio para que el texto no tape el logo */
+    }
+
+    .slide.style-vinilos .slide-text h1 {
+        font-size: 2.2rem;
+    }
+}
+
+/* --- Sección de Categorías --- */
+.categories {
+    padding: 40px 0;
+    background-color: #fff;
+}
+
+.categories-grid {
+    display: grid;
+    /* 4 columnas en desktop, se ajusta automáticamente */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.category-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* Contenedor del icono gris */
+.category-icon {
+    background-color: #f3f4f6;
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.category-icon img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+/* Información de texto */
+.category-info {
+    flex-grow: 1;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.category-header h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #333;
+    text-transform: uppercase;
+}
+
+.count {
+    font-size: 12px;
+    color: #999;
+    font-weight: 400;
+}
+
+.show-all {
+    font-size: 12px;
+    color: #ff6b6b; /* Color coral de tu ejemplo */
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.show-all:hover {
+    text-decoration: underline;
+}
+
+/* Ajuste para móviles */
+@media (max-width: 480px) {
+    .categories-grid {
+        grid-template-columns: 1fr; /* Una columna en teléfonos pequeños */
+    }
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publi Suministros</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/iconLogo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container top-bar-flex">
+                <div class="top-bar-left">Producto <strong>de Calidad</strong></div>
+                <div class="top-bar-right">
+                    <span><i class="fa-solid fa-truck"></i> Envío Confiable</span>
+                    <span><i class="fa-solid fa-rotate-left"></i> Devoluciones Faciles</span>
+                    <span><i class="fa-solid fa-shield-halved"></i> Compra Segura</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <div class="container nav-flex">
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <div class="logo">
+                    <span class="logo-box">PS</span> Publi Suministros
+                </div>
+
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar productos...">
+                </div>
+
+                <div class="nav-content" id="nav-content">
+                    <a href="#" class="nav-link">PRODUCTOS</a>
+
+                    <div class="icon-group">
+                        <i class="fa-regular fa-sun" title="Modo Claro"></i>
+                        <i class="fa-regular fa-heart" title="Favoritos"></i>
+                        <div class="cart-icon">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="badge">2</span>
+                        </div>
+                    </div>
+
+                    <div class="nav-extra-actions">
+                        <a href="#" class="btn-location">
+                            <i class="fa-solid fa-location-dot"></i> UBICACIÓN
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="carousel">
+        <div class="carousel-container" id="carousel-slider">
+
+            <div class="slide active style-vinilos" style="background-image: url('img/maquina.png');">
+                <div class="container slide-content">
+                    <div class="slide-text">
+                        <span>Premium Series</span>
+                        <h1>Vinilos Autoadhesivos</h1>
+                        <p>La más amplia gama de colores, texturas y acabados (mate, brillo, fibra de carbono,
+                            holográfico) para todos tus proyectos de rotulación.</p>
+                        <a href="#" class="btn-shop">Ver Catálogo &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" style="background-color: #f0f0f0;">
+                <div class="container slide-content">
+                    <div class="slide-text">
+                        <span>New Summer</span>
+                        <h1>Shoes Collection</h1>
+                        <p>Competently expedite alternative benefits whereas leading-edge catalysts for change.</p>
+                        <a href="#" class="btn-shop">Shop Now &rarr;</a>
+                    </div>
+                    <div class="slide-image">
+                        <img src="https://via.placeholder.com/500x400/004d7a/ffffff?text=Zapatilla+Nike" alt="Shoes">
+                        <div class="image-bg-shape"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="prev" id="prevBtn">&#10094;</button>
+        <button class="next" id="nextBtn">&#10095;</button>
+
+        <div class="carousel-dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+        </div>
+    </section>
+
+    <div class="categories">
+        <div class="container categories-grid">
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="img/impresion.png" alt="Vinilos">
+                </div>
+                <div class="category-info">
+                    <div class="category-header">
+                        <h3>IMPRESIÓN</h3>
+                        <span class="count">(53)</span>
+                    </div>
+                    <a href="#" class="show-all">Ver todo</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="img/cartelera.png" alt="Herramientas">
+                </div>
+                <div class="category-info">
+                    <div class="category-header">
+                        <h3>TRABAJOS</h3>
+                        <span class="count">(58)</span>
+                    </div>
+                    <a href="#" class="show-all">Ver todo</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="img/gorra.png" alt="Accesorios">
+                </div>
+                <div class="category-info">
+                    <div class="category-header">
+                        <h3>PERSONALIZACIÓN</h3>
+                        <span class="count">(68)</span>
+                    </div>
+                    <a href="#" class="show-all">Ver todo</a>
+                </div>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="img/rollo-de-papel.png" alt="Limpieza">
+                </div>
+                <div class="category-info">
+                    <div class="category-header">
+                        <h3>INSUMOS</h3>
+                        <span class="count">(84)</span>
+                    </div>
+                    <a href="#" class="show-all">Ver todo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
